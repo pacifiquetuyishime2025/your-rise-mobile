@@ -46,7 +46,18 @@ jobs:
           EXPO_PUBLIC_API_URL: https://curly-acorn-96p97grrp6hxxjv-8000.app.github.dev
         run: npx expo prebuild --platform android --no-install
 
-      - name: Build Debug APK
+      - name: Bundle JS & assets for Android
+        env:
+          EXPO_PUBLIC_API_URL: https://curly-acorn-96p97grrp6hxxjv-8000.app.github.dev
+        run: |
+          mkdir -p android/app/src/main/assets
+          npx expo export:embed \
+            --platform android \
+            --dev false \
+            --bundle-output android/app/src/main/assets/index.android.bundle \
+            --assets-dest android/app/src/main/res
+
+      - name: Build Debug APK (with embedded bundle)
         working-directory: android
         run: ./gradlew assembleDebug
 
