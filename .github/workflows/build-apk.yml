@@ -41,6 +41,20 @@ jobs:
             fi
           done
 
+      - name: Restore src folder structure
+        run: |
+          mkdir -p src/screens src/services
+          for f in LoginScreen.tsx; do
+            if [ -f "$f" ] && [ ! -f "src/screens/$f" ]; then
+              cp "$f" "src/screens/$f"
+            fi
+          done
+          for f in apiClient.ts authService.ts tokenStorage.ts; do
+            if [ -f "$f" ] && [ ! -f "src/services/$f" ]; then
+              cp "$f" "src/services/$f"
+            fi
+          done
+
       - name: Prebuild Android project
         env:
           EXPO_PUBLIC_API_URL: https://curly-acorn-96p97grrp6hxxjv-8000.app.github.dev
